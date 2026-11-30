@@ -134,7 +134,7 @@ def diagnostic_panel(path, batch, candidates, native, best, ious):
 
 
 def collect(model, data, ds_name, split, fold, indices, seed, path, forbidden=None,
-            old_audit=None, diagnostics=(), save_granularity=False):
+            old_audit=None, diagnostics=(), save_granularity=False, region_fn=None):
     from types import SimpleNamespace
     make_deterministic(seed)
     dataset = build_dataset(ds_name, split, SimpleNamespace(data_root=str(data), fold=fold, shots=1))
@@ -142,12 +142,13 @@ def collect(model, data, ds_name, split, fold, indices, seed, path, forbidden=No
         restrict_paco(dataset, forbidden, unique=True)
     make_deterministic(seed)
     cache = {key: [] for key in ("features","inter","union","gt","pixels","native","labels","query","support")}
+    regions = []
     granularity = []
     descriptor = ReferenceGranularity("nesting")
     with torch.no_grad():
         for row, idx in enumerate(indices):
             batch = dataset[idx]
-            query, support = image_ids(batch)
+            query, support = image_ids(batch) if "query_name" in batch else (str(idx), "")
             if forbidden is not None:
                 assert query not in forbidden and support not in forbidden
             samples = torch.cat([batch["support_imgs"],batch["query_img"][None]])[None].cuda()
@@ -163,7 +164,7 @@ def collect(model, data, ds_name, split, fold, indices, seed, path, forbidden=No
             native = quality.argmax().item()
             assert result["selected_candidate_index"].item()==native
             assert torch.equal(result["pred_masks"][-1].sigmoid()>0.5,candidates[native])
-            label = batch["class_id"].item()
+            label = int(batch.get("class_id", 0))
             if old_audit is not None:
                 old = old_audit[idx]
                 assert legacy_ids(old)==[query,support] and label==old["class"]
@@ -183,6 +184,8 @@ def collect(model, data, ds_name, split, fold, indices, seed, path, forbidden=No
             if save_granularity:
                 features, raw_granularity = features
                 granularity.append(raw_granularity.cpu().numpy())
+            if region_fn is not None:
+                regions.append(region_fn(model.exp010_backbone, logits, batch["support_masks"].cuda()).cpu().numpy())
             values = (features.cpu().numpy(), inter,union,target.sum().item(),target.numel(),
                       native,label,query,support)
             for col,value in zip(cache,values):
@@ -190,6 +193,8 @@ def collect(model, data, ds_name, split, fold, indices, seed, path, forbidden=No
             if row%100==0 or row+1==len(indices):
                 print(path.stem, row+1, "/", len(indices), flush=True)
     arrays={k:np.asarray(v) for k,v in cache.items()}
+    if regions:
+        arrays["regions"] = np.asarray(regions)
     arrays["class_ids"]=np.asarray(dataset.class_ids)
     if save_granularity:
         arrays["granularity"] = np.asarray(granularity)
