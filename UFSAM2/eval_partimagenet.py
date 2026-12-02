@@ -25,6 +25,11 @@ torch.set_num_threads(4)
 coco = COCO(str(data/'annotations/test.json'))
 pool = defaultdict(set)
 for ann in coco.anns.values():
+    if isinstance(ann['segmentation'], list):
+        ann['segmentation'] = [poly for poly in ann['segmentation']
+                               if len(poly) >= 6 and len(poly) % 2 == 0]
+        if not ann['segmentation']:
+            continue
     if not ann['iscrowd'] and ann['area'] > 0:
         pool[ann['category_id']].add(ann['image_id'])
 classes = sorted(c for c in pool if len(pool[c]) >= 6)
@@ -48,7 +53,7 @@ def read(c,idx):
     target = np.zeros((info['height'],info['width']),np.uint8)
     obj = target.copy()
     for a in coco.imgToAnns[idx]:
-        if a['iscrowd'] or a['area'] <= 0: continue
+        if not a['segmentation'] or a['iscrowd'] or a['area'] <= 0: continue
         mask = coco.annToMask(a)
         obj |= mask
         if a['category_id']==c: target |= mask
