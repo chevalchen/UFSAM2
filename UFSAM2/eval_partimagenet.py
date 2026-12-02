@@ -24,7 +24,11 @@ make_deterministic(0)
 torch.set_num_threads(4)
 coco = COCO(str(data/'annotations/test.json'))
 pool = defaultdict(set)
+available = {i for i, info in coco.imgs.items()
+             if (data/'images/test'/info['file_name'].split('_')[0]/info['file_name']).is_file()}
 for ann in coco.anns.values():
+    if ann['image_id'] not in available:
+        continue
     if isinstance(ann['segmentation'], list):
         ann['segmentation'] = [poly for poly in ann['segmentation']
                                if len(poly) >= 6 and len(poly) % 2 == 0]
