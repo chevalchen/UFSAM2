@@ -22,3 +22,4 @@
 | `EXP-009` | 支持示例条件下的候选粒度对齐 | `PILOT_EVALUATED` | PACO-Part fold 0、1-shot 基线 22.32% 已复现，四组严格配对。area/nesting/both mIoU 22.28/22.28/22.23%，改错均多于改对 | [设计与交接](experiments/EXP-009.md) | Execution `6b56416`; audit `6d8fa4b` |
 | `EXP-010` | 支持条件候选评分与粒度对照 | `ROUND2_EVALUATED / FULL_EVAL_PROPOSED` | B + 面积在四个子集最好；待全量评估 | [实验记录](experiments/EXP-010.md) | Result `b18b008` |
 | `EXP-011` | 支持条件的候选差异区域比较 | `PROPOSED` | 待机制验证 | [实验思路](experiments/EXP-011.md) | Parent `d8a7b95` |
+| `EXP-012` | 支持掩码控制的跨图整体与部件分割 | `PROPOSED` | PACO-LVIS 配对监督，待服务器实施 | [实验思路](experiments/EXP-012.md) | Parent `71a9f72` |
