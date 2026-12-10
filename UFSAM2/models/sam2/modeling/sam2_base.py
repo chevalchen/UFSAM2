@@ -258,6 +258,7 @@ class SAM2Base(torch.nn.Module):
         multimask_output=False,
         mask_selector=None,
         return_candidates=False,
+        extra_prompt_tokens=None,
     ):
         """
         Forward SAM prompt encoders and mask heads.
@@ -340,6 +341,8 @@ class SAM2Base(torch.nn.Module):
             boxes=None,
             masks=sam_mask_prompt,
         )
+        if extra_prompt_tokens is not None:
+            sparse_embeddings = torch.cat([sparse_embeddings, extra_prompt_tokens], dim=1)
         (
             low_res_multimasks,
             ious,

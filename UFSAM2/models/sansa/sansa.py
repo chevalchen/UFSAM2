@@ -45,6 +45,7 @@ class SANSA(nn.Module):
         for b in range(B):
             self.memory_bank = {}
             references = []
+            support_tokens = None
             use_granularity = self.granularity is not None and not self.training
             for idx in range(T):
                 absolute_idx = b * T + idx
@@ -54,6 +55,14 @@ class SANSA(nn.Module):
                     prompt_type = prompt_dict[b][idx]['prompt_type']
                     frame_prompt = rescale_prompt(frame_prompt, prompt_type, orig_size[b], self.sam.image_size)
                     if prompt_type == 'mask':
+                        if hasattr(self, 'control_projection'):
+                            feat = backbone_output.get_current_feats_x16(absolute_idx)
+                            weight = torch.nn.functional.interpolate(frame_prompt.float(), size=feat.shape[-2:], mode='area')
+                            ring = (torch.nn.functional.max_pool2d(weight, 5, 1, 2) - weight).clamp_min(0)
+                            regions = torch.cat([weight, ring], dim=1).flatten(2)
+                            descriptors = regions @ feat.flatten(2).transpose(1, 2)
+                            support_tokens = self.control_projection(descriptors / regions.sum(-1, keepdim=True).clamp_min(1e-6))
+
                         decoder_out: DecoderOutput = self.sam._use_mask_as_output(backbone_output, frame_prompt, absolute_idx)
                         if use_granularity and frame_prompt.any():
                             proposals = None
@@ -68,7 +77,7 @@ class SANSA(nn.Module):
                         
                 else:
                     decoder_out: DecoderOutput = self._compute_decoder_out_w_mem(
-                        backbone_output, absolute_idx, idx, self.memory_bank, references)
+                        backbone_output, absolute_idx, idx, self.memory_bank, references, support_tokens)
 
                 # update memory bank
                 mem_entry = self._compute_memory_bank_dict(decoder_out, backbone_output, absolute_idx)
@@ -146,6 +155,7 @@ class SANSA(nn.Module):
         memory_idx: int,
         memory_bank: Dict[int, Dict[str, torch.Tensor]],
         references=None,
+        support_tokens=None,
     ) -> DecoderOutput:
         """
         Decode a frame with memory: used for target frames;
@@ -179,6 +189,7 @@ class SANSA(nn.Module):
             high_res_features=high_res_features,
             multimask_output=True if memory_idx > 0 else False,
             return_candidates=self.audit_candidates,
+            extra_prompt_tokens=support_tokens,
             mask_selector=(lambda logits, quality: self.granularity(logits, quality, references))
             if references else None,
         )
