@@ -19,7 +19,15 @@ def frame(parent, classes):
         rgb=transform(im.convert('RGB').crop(box))
     targets=[]
     for cat in classes:
-        rle=parent['mask'] if cat==-1 else masks.merge(parent['parts'][str(cat)])
+        segments=[parent['mask']] if cat==-1 else parent['parts'][str(cat)]
+        height,width=im.height,im.width
+        rles=[]
+        for seg in segments:
+            if isinstance(seg,list):
+                rles.extend(masks.frPyObjects(seg,height,width))
+            else:
+                rles.append(seg)
+        rle=masks.merge(rles)
         m=Image.fromarray(masks.decode(rle)).crop(box).resize((518,518),Image.Resampling.NEAREST)
         targets.append(torch.from_numpy(np.array(m)).cuda().float())
     return rgb,targets
