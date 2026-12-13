@@ -25,4 +25,4 @@
 | `EXP-012` | 支持掩码控制的跨图整体与部件分割 | `PILOT_EVALUATED` | 普通续训为主对照，成对采样未提高双成功 | [实验记录](experiments/EXP-012.md) | Execution `b3735a4` |
 | `EXP-013` | DBT 支持条件有向边界迁移 | `A_COMPLETE` | 部件互换 Oracle 16/250，仅可恢复 7 组，建议先查定位与网格损失 | [实验方案与交接](experiments/EXP-013.md) | Execution `f9e3a72` |
 | EXP-014 | GF-SAM + SAM2-Small | B2+C_COMPLETE | 142/181 次为并集破坏，优先评估支持条件区域合并 | [第一阶段](experiments/EXP-014-stage1.md) · [第二阶段](experiments/EXP-014-stage2.md) · [实验记录](experiments/EXP-014.md) | B2 7e93208 / C c538e7e |
-| EXP-015 | SGRA 支持条件粒度感知区域聚合 | ABC_COMPLETE · REVISE | M2 双成功 58 / 11，与独立替换逐像素相同，建议先修订区域预算 | [首轮报告](experiments/EXP-015.md) | A 2b32303 / 1ec2cdd · B e245ff7 · C 0ede73f |
+| EXP-015 | SGRA 支持条件粒度感知区域聚合 | V1 REVISE · V2 PLANNED | M2 双成功 58 / 11。V2 检验候选差异区增删及支持反向重建 | [首轮报告](experiments/EXP-015.md) · [V2 实验安排](experiments/EXP-015-v2.md) | V1 cf93426 |
