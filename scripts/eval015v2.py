@@ -90,7 +90,7 @@ def assess(job):
     v,i,seed,names=job
     path=v/f'e{seed}/{i}.json'
     if path.exists():return
-    nets=models(v,seed,names)
+    nets=models(v,seed,[k for k in names if k!="three"])
     rows=[]
     with np.load(v.parent/f'raw/val-{i}.npz') as d:
         f=d['features']
