@@ -24,4 +24,4 @@
 | `EXP-011` | 支持条件的候选差异区域比较 | `PROPOSED` | 待机制验证 | [实验思路](experiments/EXP-011.md) | Parent `d8a7b95` |
 | `EXP-012` | 支持掩码控制的跨图整体与部件分割 | `PILOT_EVALUATED` | 普通续训为主对照，成对采样未提高双成功 | [实验记录](experiments/EXP-012.md) | Execution `b3735a4` |
 | `EXP-013` | DBT 支持条件有向边界迁移 | `A_COMPLETE` | 部件互换 Oracle 16/250，仅可恢复 7 组，建议先查定位与网格损失 | [实验方案与交接](experiments/EXP-013.md) | Execution `f9e3a72` |
-| `EXP-014` | GF-SAM + SAM2-Small | `AB_COMPLETE` | 双成功 58/250、11/250，相对 Ordinary 净增 4、2，整物 IoU 下降 | [执行与结果](experiments/EXP-014.md) | Execution `75f7786` |
+| EXP-014 | GF-SAM + SAM2-Small | AB_COMPLETE / B2+C_PLANNED | 采用冻结双模型路线，下一轮联合评测候选、融合和完整图 | [第一阶段报告](experiments/EXP-014-stage1.md) · [实验记录](experiments/EXP-014.md) | Execution 75f7786 / Result fc57bf2 |
