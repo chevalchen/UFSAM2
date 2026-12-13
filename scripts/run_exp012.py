@@ -1,6 +1,7 @@
 """Train and evaluate three 1-shot support-mask controls on frozen manifests."""
 import argparse
 import json
+import random
 from pathlib import Path
 from PIL import Image
 from pycocotools import mask as masks
@@ -33,7 +34,7 @@ def frame(parent, classes):
     return rgb,targets
 
 
-def run(model, ds, optimizer=None):
+def run(model, ds, optimizer=None, part_order=None):
     rows=[]
     for i,(sid,qid,a,b) in enumerate(ds['pairs']):
         s,sm=frame(ds['parents'][str(sid)],(a,b))
@@ -41,7 +42,12 @@ def run(model, ds, optimizer=None):
         imgs=torch.stack([s,q])[None].cuda()
         if optimizer: optimizer.zero_grad()
         ious=[]
-        for source,target in zip(sm,qm):
+        for slot,(source,target) in enumerate(zip(sm,qm)):
+            if slot == 1 and part_order is not None:
+                other_s,other_q,_,part = ds['pairs'][part_order[i]]
+                s,(source,) = frame(ds['parents'][str(other_s)],(part,))
+                q,(target,) = frame(ds['parents'][str(other_q)],(part,))
+                imgs = torch.stack([s,q])[None].cuda()
             prompts=build_prompt_dict(source[None,None],'mask',1,False,'cuda')
             with torch.set_grad_enabled(optimizer is not None):
                 pred=model(imgs,prompts)['pred_masks'][-1].float()
@@ -63,7 +69,7 @@ def run(model, ds, optimizer=None):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('out',type=Path)
-    p.add_argument('mode',choices=['native','adapter','tokens'])
+    p.add_argument('mode',choices=['native','adapter','tokens','paired','ordinary'])
     args=p.parse_args()
     make_deterministic(0)
     torch.set_num_threads(3)
@@ -71,13 +77,29 @@ def main():
     weights=torch.load('/data6/chensq/UFSAM2/exp008_artifacts/train_v1/checkpoint0004.pth',map_location='cpu',weights_only=False)['model']
     assert set(weights)=={n for n,_ in m.named_parameters() if 'adapter' in n}
     m.load_state_dict(weights,strict=False)
-    if args.mode!='adapter': m.requires_grad_(False)
+    if args.mode in ('native','tokens'): m.requires_grad_(False)
     if args.mode=='tokens':
         m.control_projection=torch.nn.Sequential(torch.nn.Linear(256,64),torch.nn.GELU(),torch.nn.Linear(64,256)).cuda()
     params=[p for p in m.parameters() if p.requires_grad]
     print('parameters',sum(p.numel() for p in params),flush=True)
     if params:
-        run(m,json.loads((args.out/'train.json').read_text()),torch.optim.AdamW(params,lr=1e-4))
+        train=json.loads((args.out/'train.json').read_text())
+        order=None
+        if args.mode in ('paired','ordinary'):
+            train['pairs']=[r for r in train['pairs'] if r[2]==-1]
+            assert len(train['pairs'])==600
+            indices=list(range(600))
+            if args.mode=='ordinary':
+                rng=random.Random(12012)
+                def images(row):
+                    return tuple(train['parents'][str(pid)]['image'] for pid in row[:2])
+                while True:
+                    rng.shuffle(indices)
+                    if all(images(train['pairs'][i])!=images(train['pairs'][j]) for i,j in enumerate(indices)):
+                        break
+                order=indices
+            (args.out/f'{args.mode}-steps.json').write_text(json.dumps([[r,train['pairs'][j]] for r,j in zip(train['pairs'],indices)]))
+        run(m,train,torch.optim.AdamW(params,lr=1e-4),part_order=order)
         torch.save({n:p.detach().cpu() for n,p in m.named_parameters() if p.requires_grad},args.out/f'{args.mode}.pth')
     rows=run(m,json.loads((args.out/'val.json').read_text()))
     (args.out/f'{args.mode}.json').write_text(json.dumps(rows))
