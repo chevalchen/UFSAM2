@@ -23,4 +23,4 @@
 | `EXP-010` | 支持条件候选评分与粒度对照 | `ROUND2_EVALUATED / FULL_EVAL_PROPOSED` | B + 面积在四个子集最好；待全量评估 | [实验记录](experiments/EXP-010.md) | Result `b18b008` |
 | `EXP-011` | 支持条件的候选差异区域比较 | `PROPOSED` | 待机制验证 | [实验思路](experiments/EXP-011.md) | Parent `d8a7b95` |
 | `EXP-012` | 支持掩码控制的跨图整体与部件分割 | `PILOT_EVALUATED` | 普通续训为主对照，成对采样未提高双成功 | [实验记录](experiments/EXP-012.md) | Execution `b3735a4` |
-| `EXP-013` | DBT 支持条件有向边界迁移 | `DIAGNOSTIC_READY` | 待服务器复现普通续训并定位失败 | [实验方案与交接](experiments/EXP-013.md) | Parent `257ca59` |
+| `EXP-013` | DBT 支持条件有向边界迁移 | `A_COMPLETE` | 部件互换 Oracle 16/250，仅可恢复 7 组，建议先查定位与网格损失 | [实验方案与交接](experiments/EXP-013.md) | Execution `f9e3a72` |
