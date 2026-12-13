@@ -141,7 +141,7 @@ def run(out, jobs, smoke):
                     peak=torch.cuda.max_memory_allocated()
                     model.clear()
                     model.parts=[]
-                    hard=F.interpolate(pred[None],(518,518),mode='nearest')[0]
+                    hard=F.interpolate(pred[None],b['query_mask'].shape[-2:],mode='nearest')[0]
                     inter,union=Evaluator.classify_prediction(hard,b,device=hard.device)
                     r=dict(i=i,ids=ids,inter=inter.tolist(),union=union.tolist(),seconds=elapsed,peak=peak)
                     print(json.dumps(r),file=f,flush=True)
