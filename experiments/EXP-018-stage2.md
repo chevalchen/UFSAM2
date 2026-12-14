@@ -13,3 +13,11 @@ D0 原配对、D1 同提示打乱组批、D2 同频独立采样、D3 纯部件�
 ## 机制指标有效性
 
 以版本为分析单位，用第一阶段三种子均值对两套外测 mIoU 分别计算 Spearman 秩相关、非平局版本对排序一致率、相对 D0 的方向、逐种子相关和逐个剔除版本后的范围。预设重点为 Dev-B 互换双成功与 Dev-C 部件宏 IoU，辅助看 A/B 的定位双命中、互换可达、整部成功和 C 父类宏 IoU。H 在 D4b、D6i 为直接训练类别，仅在 D0/D1/D2/D3 中另列。样本只有六个经筛选的方案，初始化不当作独立策略样本。相关分析只能描述本批排序，不能证明稳定预测力。
+
+## full1 启动交接
+
+2026-12-15 北京时间 00:23:59，TianLab2，仓库 /data6/chensq/UFSAM2，分支 exp/EXP-018-sampling，本地维护。独立执行快照 f634d44425fa1736d6c0a1ab10ed82df0b71ed32。命令为 `bash experiment_worktrees/exp018-full1/scripts/full018.bash full1 experiment_worktrees/exp018-full1`。不可重复启动同名任务。
+
+- 调度 PID 2248423，GPU 0/1 各四个工作进程。0–3 是 PASCAL-Part 四折，PID 2248635、2248668、2248686、2248695；4–7 是 PACO-Part 四折，PID 2248710、2248979、2249062、2249128。进程编号模 2 对应 GPU 编号。
+- 服务器产物根 exp018_artifacts/full1。manifest、log、jobs、gpu.csv 与 0.log 至 7.log 记录环境、哈希、进度和资源。各折 .partial 完成后转为 .jsonl 并保存 .meta；全部结束后自动生成 summary.json、outputs.sha256 和 done。表内 delta 为相同初始化相对 D0 的三个差值，sd 为 ddof=1。diagnostics 的逐一剔除顺序同 arms，H 仅前四个版本。最终需检查完成标志、校验和与日志。
+- 已核验 t1 权重清单、v1 开发集汇总、EXP-016 全量清单和历史输出。00:25:05 八折已写入 160 条完整 episode，每条包含 18 个模型及历史 GF，首条均通过官方评价器复核，两卡瞬时利用率均为 100%。以历史折指标单独验证汇总函数得到 PASCAL 52.053435、PACO 42.3684725，非本轮三种子结果。第一轮只读汇总测试因导入时切换目录未找到相对路径，改用正式流程所用的绝对路径后通过。无额外训练或扩量任务。
