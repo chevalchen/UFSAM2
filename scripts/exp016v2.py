@@ -29,7 +29,7 @@ def peaks(z,n,r,first=None):
     return torch.stack(ids,1)
 
 
-def decode(predictor,ids,labels,mask=None):
+def decode(predictor,ids,labels,mask=None,native=None):
     # Read the same four SAM2 tokens before the single/multimask slice.
     xy=((coordinates(ids)*14+7).float()*(1024/518)).round()
     lab=torch.as_tensor(labels,dtype=torch.int,device=ids.device).expand_as(ids)
@@ -42,7 +42,10 @@ def decode(predictor,ids,labels,mask=None):
         sparse_prompt_embeddings=sp,dense_prompt_embeddings=de,repeat_image=True,
         high_res_features=feats['high_res_feats'])[0]
     masks=predictor._transforms.postprocess_masks(low,predictor._orig_hw[0])
-    return grid(masks>predictor.mask_threshold)
+    hard=masks>predictor.mask_threshold
+    if native is not None:
+        native.append(hard)
+    return grid(hard)
 
 
 def rank(m,p):
@@ -51,7 +54,7 @@ def rank(m,p):
     return value,occ
 
 
-def generate(predictor,p,parent):
+def plan(p,parent):
     first=p.topk(5,dim=1).indices[:,0]
     pos=peaks(p,4,4,first)
     rel=p/p.amax(1,keepdim=True).clamp_min(1e-6)
@@ -62,6 +65,11 @@ def generate(predictor,p,parent):
     negscore=parent*(1-rel)*torch.exp(-near/12)
     neg=peaks(negscore.masked_fill(dist.amin(1)<9,-1),2,5)
     dense=F.interpolate(((rel-.45)*12).reshape(-1,1,37,37),256,mode='bilinear',align_corners=False)
+    return pos,neg,dense,rel,dist
+
+
+def generate(predictor,p,parent):
+    pos,neg,dense,rel,dist=plan(p,parent)
     m=decode(predictor,pos[:,:1],[1])
     val,occ=rank(m,p)
     yield m,val
