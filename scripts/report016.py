@@ -5,6 +5,23 @@ from pathlib import Path
 import numpy as np
 
 
+def centers(cache,sib):
+    import torch
+    return np.stack([torch.load(cache/'data'/f'val-{i}.pt',map_location='cpu',
+                                weights_only=True,mmap=True)[3].numpy().copy()
+                     for i in np.flatnonzero(sib)])
+
+
+def mistakes(a,truth):
+    indices=a[:,:,4].astype(int)
+    assert np.all((indices>=0)&(indices<1369))
+    own,other,parent=[np.take_along_axis(t,indices,axis=-1).astype(bool) for t in
+                      (truth[:,:2],truth[:,1::-1],np.repeat(truth[:,2:],2,axis=1))]
+    assert np.array_equal(own,a[:,:,1])
+    return dict(other=int((~own&other).sum()),inside=int((~own&~other&parent).sum()),
+                outside=int((~own&~other&~parent).sum()))
+
+
 def report(root):
     def get(p):
         return json.loads(p.read_text())
@@ -12,6 +29,7 @@ def report(root):
     pairs=get(root.parent/'cache1/inputs.json')['pairs']['val']
     sib=np.array([p[2]!=-1 for p in pairs])
     assert sib.sum()==250 and len(pairs)==500
+    truth=centers(root.parent/'cache1',sib)
     decoded=[]
     if (root/'decode.jsonl').exists():
         decoded=list(map(json.loads,(root/'decode.jsonl').read_text().splitlines()))
@@ -35,6 +53,8 @@ def report(root):
                           both=int(h.sum()),both5=int(a[:,:,2].prod(1).sum()),
                           same=int((a[:,0,4]==a[:,1,4]).sum()),
                           gap=100*(a[:,:,3] if kind=='parts' else a[:,0,3]).mean())
+                if kind=='parts':
+                    vals.update(mistakes(a,truth))
                 if len(decoded)==500:
                     key=k+'-'+str(0 if k.startswith('P') else seed)
                     y=np.array([r[key] for r in decoded])[mask]
