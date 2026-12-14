@@ -28,4 +28,4 @@
 | EXP-015 | 支持条件候选差异区域推理 | V2 COMPLETE | H3r 与三步 H5-pair 互换 18、15 组，均过外测参考，配对独立贡献待确认 | [V1](experiments/EXP-015.md) · [V2](experiments/EXP-015-v2.md) | V2 d79c1cc / a7c6dc8 / b116019 |
 | EXP-016 | 同图对支持切换的稠密对应 | FULL 1-SHOT COMPLETE | M1 Mix 四项均升，M7 Mix 仅 PACO 领先 M1 Mix | [首轮](experiments/EXP-016.md) · [V2](experiments/EXP-016-v2.md) · [全量](experiments/EXP-016-full.md) | 54ad601 / d62c34e |
 | EXP-017 | M1 Mix 范围提示与支持条件覆盖验证 | V2 COMPLETE / REVISE | 保留 V0，V5 提高互换 IoU 和三级成功，双成功未稳定提高，未启动外测 | [首轮](experiments/EXP-017.md) · [V2](experiments/EXP-017-v2.md) | 9a92c24 / 4be96eb / 9a3ed98 |
-| EXP-018 | M1 + MIX 训练数据构建与采样 | STAGE 1 RUNNING | 12 组采样对照、三初始化，四套开发集，待评估 | [第一阶段](experiments/EXP-018.md) | 2015d5f / 8f8c52e / b0e7a91 |
+| EXP-018 | M1 + MIX 训练数据构建与采样 | STAGE 1 COMPLETE | 全部对照未同时过线，保留 D0，D2 作为独立采样复核候选 | [第一阶段](experiments/EXP-018.md) | 2015d5f / 8f8c52e / b0e7a91 |
