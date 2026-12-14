@@ -13,7 +13,7 @@ import exp014_full as ref
 PIN = ref.ROOT/'exp007_artifacts/partimagenet_small_native_v3/episodes-1.jsonl'
 
 
-def partimagenet(full):
+def partimagenet(full,indices=None):
     # EXP-007 d48ead5: filter polygons and crop the union of all valid parts.
     data=Path('/data6/chensq/datasets/partimagenet')
     coco=COCO(str(data/'annotations/test.json'))
@@ -43,6 +43,7 @@ def partimagenet(full):
         ids=[i for i,r in enumerate(rows) if r['category']==c]
         keep.update(rng.choice(ids,4,replace=False).tolist())
     for i,r in enumerate(rows):
+        if indices is not None and i not in indices: continue
         if not full and i not in keep: continue
         c=r['category']
         assert len(r['supports'])==1 and r['query']!=r['supports'][0]
@@ -51,10 +52,10 @@ def partimagenet(full):
         yield i,dict(r,class_id=c),dict(query_mask=y[None],support_masks=m[None,None]),[q,s],None
 
 
-def episodes(job,full):
+def episodes(job,full,indices=None):
     name,fold=job.split(':')
     if name=='partimagenet':
-        yield from partimagenet(full)
+        yield from partimagenet(full,indices)
         return
     ds=ref.dataset(name,int(fold))
     path=ref.ROOT/f'exp014_artifacts/c2/{job}.jsonl'
