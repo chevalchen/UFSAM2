@@ -36,6 +36,8 @@ def report(folder,full):
             else:
                 assert ids==(list(range(0,n,15)) if name=='fss' else list(range(40)))
             z=np.array([[r['scores'][k] for k in modes] for r in rows],dtype=float)
+            if z.shape==(len(rows),len(modes),2,2,1):
+                z=z[...,0]  # Evaluator stores a singleton batch dimension.
             assert z.shape==(len(rows),len(modes),2,2) and np.isfinite(z).all()
             assert (z[:,:,0]<=z[:,:,1]).all() and (z>=0).all()
             assert (z[:,:,0,1]+z[:,:,1,0]==(640 if name=='paco_part' else 518)**2).all()
