@@ -11,7 +11,7 @@ from run_exp014 import transform
 ROOT=Path('/data6/chensq/datasets/partimagenet/images')
 
 
-def chains(out):
+def chains(out, shard=0, workers=1):
     files={p.stem:p for p in ROOT.glob('*/*/*.JPEG')}
     levels=[]
     with zipfile.ZipFile(out.parent/'spin-official.zip') as z:
@@ -67,7 +67,8 @@ def chains(out):
             rows.append(dict(s=s,q=q,p=p,u=u,files=[str(lookup[k][0].relative_to(ROOT)) for k in (s,q)]))
     counts.update(dict(pairs=len(rows),images=len(lookup),query_images=len({r['q'] for r in rows}),
                        subcats=len({r['u'] for r in rows}),test_in_pair=sum(any(f.startswith('test/') for f in r['files']) for r in rows)))
-    (out/'spin.json').write_text(json.dumps(dict(rows=rows,audit=counts)))
+    if shard==0:
+        (out/'spin.json').write_text(json.dumps(dict(rows=rows,audit=counts)))
     print(counts,flush=True)
     def frame(i,p,u,size):
         f,whole,pa,sub=lookup[i]
@@ -81,6 +82,7 @@ def chains(out):
         other=[crop(Image.fromarray(masks.decode(v))) for k,v in sub.items() if k!=u and masks.iou([v],[pa[p]],[1])[0,0]>=.9]
         return x,torch.from_numpy(np.stack(list(map(crop,y)))).float().cuda(),other
     for i,r in enumerate(rows):
+        if i%workers!=shard: continue
         p,u=r['p'],r['u']
         s,m,_=frame(r['s'],p,u,1024)
         q,y,other=frame(r['q'],p,u,518)
