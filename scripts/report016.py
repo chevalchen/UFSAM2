@@ -15,7 +15,7 @@ def centers(cache,sib):
 def mistakes(a,truth):
     indices=a[:,:,4].astype(int)
     assert np.all((indices>=0)&(indices<1369))
-    own,other,parent=[np.take_along_axis(t,indices,axis=-1).astype(bool) for t in
+    own,other,parent=[np.take_along_axis(t,indices[...,None],axis=-1)[...,0].astype(bool) for t in
                       (truth[:,:2],truth[:,1::-1],np.repeat(truth[:,2:],2,axis=1))]
     assert np.array_equal(own,a[:,:,1])
     return dict(other=int((~own&other).sum()),inside=int((~own&~other&parent).sum()),
