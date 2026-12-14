@@ -7,6 +7,7 @@ import numpy as np
 
 
 def report(folder,full):
+    folder=folder.resolve()
     assert (folder/'done').exists()
     modes=['GF','M1B0','M1B4','M1Mix','M7B0','M7B4','M7Mix']
     splits={'pascal_part':[2500,959,2500,2500],'paco_part':[2500]*4,

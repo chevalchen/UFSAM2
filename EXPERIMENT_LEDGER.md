@@ -26,4 +26,4 @@
 | `EXP-013` | DBT 支持条件有向边界迁移 | `A_COMPLETE` | 部件互换 Oracle 16/250，仅可恢复 7 组，建议先查定位与网格损失 | [实验方案与交接](experiments/EXP-013.md) | Execution `f9e3a72` |
 | EXP-014 | GF-SAM + SAM2-Small | B2+C_COMPLETE | 142/181 次为并集破坏，优先评估支持条件区域合并 | [第一阶段](experiments/EXP-014-stage1.md) · [第二阶段](experiments/EXP-014-stage2.md) · [实验记录](experiments/EXP-014.md) | B2 7e93208 / C c538e7e |
 | EXP-015 | 支持条件候选差异区域推理 | V2 COMPLETE | H3r 与三步 H5-pair 互换 18、15 组，均过外测参考，配对独立贡献待确认 | [V1](experiments/EXP-015.md) · [V2](experiments/EXP-015-v2.md) | V2 d79c1cc / a7c6dc8 / b116019 |
-| EXP-016 | 同图对支持切换的稠密对应 | DEV COMPLETE | 三种子定位与解码完成，M7 固定点四候选探索互换 31/250，可达 35 | [记录](experiments/EXP-016.md) | fbbd596 / 3662ae1 |
+| EXP-016 | 同图对支持切换的稠密对应 | V2 DEV + PILOT COMPLETE | M7 Mix 互换 44/250，640 条抽查三部件提高、FSS 下降，保留 M1 对照 | [首轮](experiments/EXP-016.md) · [V2](experiments/EXP-016-v2.md) | 9ad9935 / 5a1fb4d |
