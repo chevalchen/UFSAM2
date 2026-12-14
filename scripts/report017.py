@@ -9,7 +9,7 @@ def read(path, name, n):
     rows = []
     for i in range(n):
         with np.load(path/f'{name}-{i}.npz') as a:
-            rows.append({k:a[k] for k in ('iou','other','rank','hit','gt','parts') if k in a})
+            rows.append({k:a[k] for k in ('iou','other','rank','hit','gt','parts','area') if k in a})
     return {k:np.stack([r[k] for r in rows]) for k in rows[0]}
 
 
