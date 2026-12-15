@@ -22,10 +22,10 @@ def predict(model,p,size):
     return F.interpolate(pick[:,None].float(),size,mode="nearest")[:,0],score
 
 
-def loadnets(root):
+def loadnets(root,keys=KEYS):
     prior=torch.load(root/"exp016_artifacts/r1/M1-0.pt",map_location="cpu",weights_only=True)
     nets=[]
-    for key in KEYS:
+    for key in keys:
         state=torch.load(root/f"exp018_artifacts/t1/{key}.pt",map_location="cpu",weights_only=True)
         if key=="D0-0":
             assert all(torch.equal(state[k],v) for k,v in prior.items())
@@ -36,20 +36,24 @@ def loadnets(root):
 
 
 @torch.inference_mode()
-def run(out,job):
+def run(out,job,keys=KEYS,sizes=SIZE,indices=None,part=None):
     root=out.parent.parent
     hist=root/"exp016_artifacts/full1/final"
     old=list(map(json.loads,(hist/f"{job}.jsonl").read_text().splitlines()))
-    assert len(old)==SIZE[job]
+    assert len(old)==sizes[job]
     torch.set_num_threads(1)
     model=build()
-    nets=loadnets(root)
+    nets=loadnets(root,keys)
     ref.make_deterministic(0)
     start=time.monotonic()
-    path=out/f"{job}.partial"
+    path=out/f"{part or job}.partial"
+    expected=range(len(old)) if indices is None else indices
     with path.open("x") as stream:
-        for i,ids,y,q,s,m,gf in ahead(batches(episodes(job,True))):
+        for n,(i,ids,y,q,s,m,gf) in enumerate(ahead(batches(episodes(job,True,indices)))):
+            assert i==expected[n]
             row=old[i]
+            if job=="partimagenet:0" and gf is None:
+                gf=row["scores"]["GF"]
             assert row["i"]==i and row["ids"]==ids and row["scores"]["GF"]==gf
             m=F.interpolate(m.cuda(),1024,mode="nearest")
             sm=F.adaptive_avg_pool2d(m,37).flatten(1)
@@ -65,22 +69,22 @@ def run(out,job):
                 p=torch.cat([net(x,sm,logits)[0] for net in nets[j:j+2]])
                 hard,score=predict(model,p,y.shape[-2:])
                 checks.append(torch.isfinite(score).all())
-                pred.update(zip(KEYS[j:j+2],hard.split(1)))
+                pred.update(zip(keys[j:j+2],hard.split(1)))
             scores=counts(pred,truth)
             assert torch.stack(checks).all()
             assert scores["D0-0"]==row["scores"]["M1Mix"],(job,i,"D0 drift",scores["D0-0"],row["scores"]["M1Mix"])
-            if i==0:
+            if n==0:
                 for k,v in pred.items():
                     assert scores[k]==[a.tolist() for a in ref.Evaluator.classify_prediction(
                         v,{"query_mask":truth},device=q.device if q.is_cuda else truth.device)]
             scores["GF"]=gf
             print(json.dumps(dict(i=i,ids=ids,scores=scores)),file=stream,flush=True)
             model.clear()
-            if i%50==0: print(job,i+1,round(time.monotonic()-start,2),torch.cuda.max_memory_allocated(),flush=True)
-    assert i+1==SIZE[job]
-    info=dict(job=job,n=i+1,pid=os.getpid(),seconds=time.monotonic()-start,sha=ref.sha(path))
-    (out/f"{job}.meta").write_text(json.dumps(info))
-    path.rename(out/f"{job}.jsonl")
+            if n%50==0: print(job,n+1,round(time.monotonic()-start,2),torch.cuda.max_memory_allocated(),flush=True)
+    assert n+1==len(expected)
+    info=dict(job=job,n=n+1,pid=os.getpid(),seconds=time.monotonic()-start,sha=ref.sha(path))
+    path.with_suffix(".meta").write_text(json.dumps(info))
+    path.rename(path.with_suffix(".jsonl"))
     print(info)
 
 

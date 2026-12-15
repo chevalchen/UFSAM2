@@ -4,12 +4,12 @@ from scipy.stats import rankdata
 import numpy as np
 
 
-def verify(out,job,old):
+def verify(out,job,old,models=KEYS,sizes=SIZE):
     path=out/f"{job}.jsonl"
     meta=json.loads((out/f"{job}.meta").read_text())
-    assert meta["sha"]==ref.sha(path) and meta["n"]==SIZE[job]
+    assert meta["sha"]==ref.sha(path) and meta["n"]==sizes[job]
     history=old/f"{job}.jsonl"
-    keys=["GF"]+KEYS
+    keys=["GF"]+models
     totals={}
     with path.open() as f,history.open() as g:
         for i,(a,b) in enumerate(zip(f,g,strict=True)):
@@ -21,7 +21,7 @@ def verify(out,job,old):
             assert np.isfinite(z).all() and (z>=0).all() and (z[:,0]<=z[:,1]).all()
             c=r["ids"]["class_id"]
             totals[c]=totals.get(c,0)+z.astype(np.int64)
-    assert i+1==SIZE[job]
+    assert i+1==sizes[job]
     x=np.stack([totals[k] for k in sorted(totals)])
     scores=(x[:,:,0,1]/np.maximum(1,x[:,:,1,1])).mean(0)*100
     y=x.sum(0)
