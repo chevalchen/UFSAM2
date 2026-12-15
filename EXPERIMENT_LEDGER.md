@@ -29,4 +29,4 @@
 | EXP-016 | 同图对支持切换的稠密对应 | FULL 1-SHOT COMPLETE | M1 Mix 四项均升，M7 Mix 仅 PACO 领先 M1 Mix | [首轮](experiments/EXP-016.md) · [V2](experiments/EXP-016-v2.md) · [全量](experiments/EXP-016-full.md) | 54ad601 / d62c34e |
 | EXP-017 | M1 Mix 范围提示与支持条件覆盖验证 | V2 COMPLETE / REVISE | 保留 V0，V5 提高互换 IoU 和三级成功，双成功未稳定提高，未启动外测 | [首轮](experiments/EXP-017.md) · [V2](experiments/EXP-017-v2.md) | 9a92c24 / 4be96eb / 9a3ed98 |
 | EXP-018 | M1 + MIX 训练数据构建与采样 | STAGE 2 + EXTRA COMPLETE | seed 0 下 D3 三个部件集居首，D1 的 FSS 最高，后续暂定 seed 0 | [第一阶段](experiments/EXP-018.md) · [第二阶段](experiments/EXP-018-stage2.md) · [补测](experiments/EXP-018-extra.md) | 3306cc5 / f634d44 / b42cfe4 |
-| EXP-019 | 跨图对应与提示生成的公平消融 | IN PROGRESS | 同监督比较 M1 与普通网络，同解码预算比较 MIX 与多阈值稠密提示，四格交叉验证 | [方案](experiments/EXP-019.md) · [执行](experiments/EXP-019-run.md) | — |
+| EXP-019 | 跨图对应与提示生成的公平消融 | ROUND 1 COMPLETE | M1 跨域改善，动态门控独立贡献未获支持。MIX 对四阈值 12 项正增益，两支混合待独立复核 | [方案](experiments/EXP-019.md) · [结果](experiments/EXP-019-run.md) | 7f137ac / 746f03c / c5f412c / 95deeaf |
