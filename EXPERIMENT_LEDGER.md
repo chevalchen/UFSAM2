@@ -28,4 +28,5 @@
 | EXP-015 | 支持条件候选差异区域推理 | V2 COMPLETE | H3r 与三步 H5-pair 互换 18、15 组，均过外测参考，配对独立贡献待确认 | [V1](experiments/EXP-015.md) · [V2](experiments/EXP-015-v2.md) | V2 d79c1cc / a7c6dc8 / b116019 |
 | EXP-016 | 同图对支持切换的稠密对应 | FULL 1-SHOT COMPLETE | M1 Mix 四项均升，M7 Mix 仅 PACO 领先 M1 Mix | [首轮](experiments/EXP-016.md) · [V2](experiments/EXP-016-v2.md) · [全量](experiments/EXP-016-full.md) | 54ad601 / d62c34e |
 | EXP-017 | M1 Mix 范围提示与支持条件覆盖验证 | V2 COMPLETE / REVISE | 保留 V0，V5 提高互换 IoU 和三级成功，双成功未稳定提高，未启动外测 | [首轮](experiments/EXP-017.md) · [V2](experiments/EXP-017-v2.md) | 9a92c24 / 4be96eb / 9a3ed98 |
-| EXP-018 | M1 + MIX 训练数据构建与采样 | STAGE 2 RUNNING | 保留 D0，六版本三初始化 PASCAL-Part 与 PACO-Part 完整外测，核查验证指标排序 | [第一阶段](experiments/EXP-018.md) · [第二阶段](experiments/EXP-018-stage2.md) | 3306cc5 / f634d44 |
+| EXP-018 | M1 + MIX 训练数据构建与采样 | STAGE 2 COMPLETE | D3 两集均值最高 52.63 / 43.21，D1、D2 同样超过 D0。机制指标仅用于诊断，暂缓扩量 | [第一阶段](experiments/EXP-018.md) · [第二阶段](experiments/EXP-018-stage2.md) | 3306cc5 / f634d44 |
+| EXP-019 | 跨图对应与提示生成的公平消融 | PROPOSED | 同监督比较 M1 与普通网络，同解码预算比较 MIX 与多阈值稠密提示，四格交叉验证 | [方案](experiments/EXP-019.md) | — |
