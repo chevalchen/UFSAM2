@@ -1,5 +1,7 @@
 # EXP-019 第一轮执行记录
 
+[关键判断与汇报摘要](EXP-019-findings.md) · [四数据集 mIoU 对照表](EXP-019-miou.csv)
+
 2026-12-15，exp/EXP-019-fair。[原方案](EXP-019.md) 的具体化，固定 seed 0，优先回答模块公平性，另案的 V5 不参与选型。两卡复用 EXP-018 a1、t1、full1、extra1，历史训练基线 3306cc5，解码与整套评价 b42cfe4。输出 exp019_artifacts 下独立目录。
 
 ## 冻结规则
