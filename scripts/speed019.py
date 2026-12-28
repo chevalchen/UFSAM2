@@ -6,25 +6,31 @@ import time
 
 
 @torch.inference_mode()
-def bench(out):
+def bench(out,v2=False):
     model = build()
-    lock = json.loads((out/'lock.json').read_text())
-    fb,gb = lock['fb'],lock['gb']
-    nets = {k:restore(out.parent/'t1','D0',k) for k in [M,fb]}
-    cases = [(fb,gb),(M,gb),(fb,5),(M,5)]
+    if v2:
+        from v2019 import network
+        nets = {k:network(out,k) for k in (M,'F7_0')}
+        cases = [(k,g) for k in nets for g in (5,7,6)]
+    else:
+        lock = json.loads((out/'lock.json').read_text())
+        fb,gb = lock['fb'],lock['gb']
+        nets = {k:restore(out.parent/'t1','D0',k) for k in [M,fb]}
+        cases = [(fb,gb),(M,gb),(fb,5),(M,5)]
     job,_,_,stream = inputs('pascal_part:0')
     results = {f'{k}-G{g}':[] for k,g in cases}
     events = [torch.cuda.Event(enable_timing=True) for _ in range(5)]
     for n,(_,_,y,q,s,m,_) in enumerate(stream):
         if n==550: break
-        for k,g in cases[n%4:]+cases[:n%4]:
+        offset = n%len(cases)
+        for k,g in cases[offset:]+cases[:offset]:
             torch.cuda.synchronize()
             torch.cuda.reset_peak_memory_stats()
             start = time.perf_counter()
             events[0].record()
             sm,x = prepare(model,s,m,q)
             events[1].record()
-            p = nets[k](x,sm,base(x) if k==M else None)
+            p = nets[k](x,sm,base(x) if v2 or k==M else None)
             events[2].record()
             tasks = list(prompts(p,[g]))
             events[3].record()
@@ -57,4 +63,4 @@ def bench(out):
 
 if __name__=='__main__':
     torch.set_num_threads(1)
-    bench(Path(sys.argv[1]))
+    bench(Path(sys.argv[1]),sys.argv[2:]==['v2'])
