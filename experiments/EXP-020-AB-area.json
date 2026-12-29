@@ -1,0 +1,106 @@
+{
+  "A": {
+    "n": 749,
+    "no_parent": 251,
+    "true_relative_rho": 0.69536,
+    "methods": {
+      "support": {
+        "rho": 0.6801,
+        "within": -0.03655,
+        "med_abs_logerr": 0.62195
+      },
+      "relative": {
+        "rho": 0.28315,
+        "within": -0.00768,
+        "med_abs_logerr": 1.4433
+      },
+      "adjusted": {
+        "rho": 0.42882,
+        "within": 0.05635,
+        "med_abs_logerr": 0.99413
+      },
+      "true_adjusted": {
+        "rho": 0.69814,
+        "within": 0.089,
+        "med_abs_logerr": 0.64807
+      },
+      "m1": {
+        "rho": 0.74919,
+        "within": 0.23405,
+        "med_abs_logerr": 0.544
+      },
+      "range_proxy": {
+        "rho": 0.04205,
+        "within": -0.0011,
+        "med_abs_logerr": 2.93695
+      },
+      "blend": {
+        "rho": 0.73052,
+        "within": 0.09481,
+        "med_abs_logerr": 0.566
+      },
+      "blend_parent": {
+        "rho": 0.66206,
+        "within": 0.13838,
+        "med_abs_logerr": 0.72956
+      },
+      "skip_failed": {
+        "rho": 0.68079,
+        "within": 0.1092,
+        "med_abs_logerr": 0.70318
+      }
+    }
+  },
+  "B": {
+    "n": 1500,
+    "no_parent": 561,
+    "true_relative_rho": 0.67411,
+    "methods": {
+      "support": {
+        "rho": 0.60812,
+        "within": -0.22856,
+        "med_abs_logerr": 0.61934
+      },
+      "relative": {
+        "rho": 0.29596,
+        "within": 0.00066,
+        "med_abs_logerr": 1.24634
+      },
+      "adjusted": {
+        "rho": 0.47597,
+        "within": 0.08927,
+        "med_abs_logerr": 0.82977
+      },
+      "true_adjusted": {
+        "rho": 0.68013,
+        "within": 0.01873,
+        "med_abs_logerr": 0.59222
+      },
+      "m1": {
+        "rho": 0.68281,
+        "within": 0.08812,
+        "med_abs_logerr": 0.50554
+      },
+      "range_proxy": {
+        "rho": 0.09126,
+        "within": 0.02551,
+        "med_abs_logerr": 2.40411
+      },
+      "blend": {
+        "rho": 0.65871,
+        "within": -0.08979,
+        "med_abs_logerr": 0.53948
+      },
+      "blend_parent": {
+        "rho": 0.6463,
+        "within": 0.10772,
+        "med_abs_logerr": 0.60493
+      },
+      "skip_failed": {
+        "rho": 0.64069,
+        "within": 0.06146,
+        "med_abs_logerr": 0.63603
+      }
+    }
+  }
+}
