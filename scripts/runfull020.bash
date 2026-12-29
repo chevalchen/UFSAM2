@@ -11,7 +11,7 @@ date
 nvidia-smi -i 1 --query-gpu=timestamp,index,utilization.gpu,memory.used --format=csv -l 30 > "$O/gpu.csv" &
 mon=$!
 trap 'kill "$mon" 2>/dev/null || true;date' EXIT
-for f in "$E/t1/report.sha256" "$E/v2b/outputs.sha256" "$R/exp019_artifacts/v2r1/outputs.sha256" "$R/exp018_artifacts/t1/weights.sha256";do sha256sum -c "$f" --quiet;done
+for f in "$E/t1/report.sha256" "$E/v2b/outputs.sha256" "$R/exp019_artifacts/v2r1/outputs.sha256" "$R/exp018_artifacts/t1/weights.sha256";do (cd "$(dirname "$f")"; sha256sum -c "$f" --quiet);done
 echo "d1f5b587b979918f0dd5e7e6623b3165997efc9b48bb22bdb9f3700c6b348e62  $E/deps/u.pt"|sha256sum -c -
 for mode in smoke formal;do
  for stage in native scan;do
