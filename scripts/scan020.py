@@ -41,17 +41,19 @@ def assess(logit,target,p,sem,thr):
     return torch.stack([dice(occ,p),dice(occ,sem),occ.mean(-1),iou(masks,target)],-1)
 
 @torch.inference_mode()
-def run(out,w,n,smoke,prior):
+def run(out,w,n,smoke,prior,splits='ABCH'):
     torch.manual_seed(0)
     m=build_sam2('configs/unsamv2_small.yaml',str(U),apply_postprocessing=False)
     pr=SAM2ImagePredictor(m.eval(),mask_threshold=-1,max_hole_area=0,max_sprinkle_area=0)
     print('decoder',type(m.sam_mask_decoder),m.sam_mask_decoder.num_mask_tokens)
     assert m.sam_mask_decoder.num_mask_tokens==5
     start=time.monotonic()
-    for name in 'ABCH':
+    for name in splits:
         ds=json.loads((ROOT/f'exp018_artifacts/a1/{name}.json').read_text())
         for i in (range(1) if smoke else range(w,len(ds['rows']),n)):
             row=ds['rows'][i]
+            if name=='D3' and i in (134,745,957,1660,2365,2395):
+                continue
             a,b,*cats=row
             with np.load(prior/f'{name}{i}.npz') as data:
                 assert data['row'].tolist()==row

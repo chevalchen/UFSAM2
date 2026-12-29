@@ -48,10 +48,13 @@ def load(out,prior,k,limit=None):
     rows=ds['rows'][:limit]
     items=[]
     for i,row in enumerate(rows):
+        if k=='D3' and i in (134,745,957,1660,2365,2395):
+            continue
         with np.load(out/f'{k}{i}.npz') as u,np.load(prior/f'{k}{i}.npz') as d:
             assert row==u['row'].tolist()==d['row'].tolist()
             items.append(dict(**{key:d[key] for key in ('hit','truth','true_ps','true_pq','area','ps','pq','gr','native','score')},
-                      mass=d['p'].mean(1),val=u['val'].swapaxes(0,1),support=u['support'].swapaxes(0,1),
+                      mass=d['p'].mean(1),p=d['p'],sem=d['sem'],
+                      val=u['val'].swapaxes(0,1),support=u['support'].swapaxes(0,1),
                       cat=row[2:],pair=[f'{row[0]}-{row[1]}']*len(row[2:]),
                       src=[ds['parents'][str(row[0])]['image']]*len(row[2:])))
     return {key:np.concatenate([z[key] for z in items]) for key in items[0]}

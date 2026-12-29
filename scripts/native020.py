@@ -61,14 +61,16 @@ def features(model,net,ref,q,src):
                 area=src.mean((1,2)),ps=ps.float().mean((1,2)),pq=pq.float().mean((1,2)),gr=gr),m,point
 
 @torch.inference_mode()
-def run(out,w,n,smoke):
+def run(out,w,n,smoke,splits='ABCH'):
     model=build()
     net=restore(None,'D3','F6_0')
     start=time.monotonic()
-    for name in 'ABCH':
+    for name in splits:
         ds=json.loads((BANK/f'{name}.json').read_text())
         for i in (range(1) if smoke else range(w,len(ds['rows']),n)):
             a,b,*cats=ds['rows'][i]
+            if name=='D3' and i in (134,745,957,1660,2365,2395):
+                continue  # Empty target or support in the original parent crop.
             ref,s=gf.frame(ds['parents'][str(a)],cats+[-1],1024)
             q,y=gf.frame(ds['parents'][str(b)],cats+[-1],518)
             d,m,point=features(model,net,ref,q,torch.stack(s[:-1]))
