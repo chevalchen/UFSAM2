@@ -1,0 +1,114 @@
+{
+  "A": {
+    "all": {
+      "n": 749,
+      "classes": 224,
+      "reversed": 0,
+      "rho": 0.6801,
+      "within": -0.03655,
+      "m1": 0.23405,
+      "adjusted": 0.05635
+    },
+    "two_images": {
+      "n": 73,
+      "classes": 73,
+      "reversed": 0,
+      "rho": 0.60746,
+      "within": null,
+      "m1": null,
+      "adjusted": null
+    },
+    "five_plus": {
+      "n": 556,
+      "classes": 91,
+      "reversed": 0,
+      "rho": 0.69213,
+      "within": -0.03198,
+      "m1": 0.24118,
+      "adjusted": 0.05047
+    },
+    "no_reverse": {
+      "n": 749,
+      "classes": 224,
+      "reversed": 0,
+      "rho": 0.6801,
+      "within": -0.03655,
+      "m1": 0.23405,
+      "adjusted": 0.05635
+    },
+    "unique": {
+      "n": 747,
+      "classes": 224,
+      "reversed": 0,
+      "rho": 0.68064,
+      "within": -0.03506,
+      "m1": 0.23339,
+      "adjusted": 0.05914
+    },
+    "unique_five_plus": {
+      "n": 554,
+      "classes": 91,
+      "reversed": 0,
+      "rho": 0.6931,
+      "within": -0.02998,
+      "m1": 0.24056,
+      "adjusted": 0.0537
+    }
+  },
+  "B": {
+    "all": {
+      "n": 1500,
+      "classes": 233,
+      "reversed": 593,
+      "rho": 0.60812,
+      "within": -0.22856,
+      "m1": 0.08812,
+      "adjusted": 0.08927
+    },
+    "two_images": {
+      "n": 282,
+      "classes": 59,
+      "reversed": 252,
+      "rho": 0.59134,
+      "within": -0.76043,
+      "m1": -0.48138,
+      "adjusted": 0.18487
+    },
+    "five_plus": {
+      "n": 841,
+      "classes": 104,
+      "reversed": 164,
+      "rho": 0.55808,
+      "within": -0.13461,
+      "m1": 0.19436,
+      "adjusted": 0.1161
+    },
+    "no_reverse": {
+      "n": 907,
+      "classes": 189,
+      "reversed": 0,
+      "rho": 0.58321,
+      "within": -0.10807,
+      "m1": 0.19209,
+      "adjusted": 0.08611
+    },
+    "unique": {
+      "n": 1091,
+      "classes": 233,
+      "reversed": 302,
+      "rho": 0.5979,
+      "within": -0.15929,
+      "m1": 0.16211,
+      "adjusted": 0.10002
+    },
+    "unique_five_plus": {
+      "n": 732,
+      "classes": 104,
+      "reversed": 114,
+      "rho": 0.56184,
+      "within": -0.09185,
+      "m1": 0.22303,
+      "adjusted": 0.11574
+    }
+  }
+}
