@@ -30,4 +30,4 @@
 | EXP-017 | M1 Mix 范围提示与支持条件覆盖验证 | V2 COMPLETE / REVISE | 保留 V0，V5 提高互换 IoU 和三级成功，双成功未稳定提高，未启动外测 | [首轮](experiments/EXP-017.md) · [V2](experiments/EXP-017-v2.md) | 9a92c24 / 4be96eb / 9a3ed98 |
 | EXP-018 | M1 + MIX 训练数据构建与采样 | STAGE 2 + EXTRA COMPLETE | seed 0 下 D3 三个部件集居首，D1 的 FSS 最高，后续暂定 seed 0 | [第一阶段](experiments/EXP-018.md) · [第二阶段](experiments/EXP-018-stage2.md) · [补测](experiments/EXP-018-extra.md) | 3306cc5 / f634d44 / b42cfe4 |
 | EXP-019 | 跨图对应与提示生成的公平消融 | V2 COMPLETE | M1 跨域改善，动态门控独立贡献未获支持。MIX 对四阈值 12 项正增益，D3 暂用 M1 + G7，保留 G5 参照。G7 对双阈值四集均增，端到端比 G5 快 6.3% | [关键判断](experiments/EXP-019-findings.md) · [数据表](experiments/EXP-019-miou.csv) · [V2](experiments/EXP-019-v2.md) · [方案](experiments/EXP-019.md) · [结果](experiments/EXP-019-run.md) | 7f137ac / 746f03c / c5f412c / 95deeaf / c3f98ab |
-| EXP-020 | 支持粒度跨图迁移与生成上限 | V2 PLANNED | 十档增加可达，Area/Curve 接近，Joint 未超过简单头，V2 检验固定档与组合学习 | [第一阶段](experiments/EXP-020.md) | 0d23bff / f07ccc1 / 34a1a9f |
+| EXP-020 | 支持粒度跨图迁移与生成上限 | V2 COMPLETE | 十档提升可达，学习组合改善 C，H 固定档已强。额外语义净收益与切换稳定性不足 | [报告](experiments/EXP-020.md) · [V2 表](experiments/EXP-020-V2.csv) | 0d23bff / f07ccc1 / 34a1a9f / 64ff0eb / 885a83b |

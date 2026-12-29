@@ -1,0 +1,838 @@
+{
+ "A": {
+  "joint_nearest_size": {
+   "correct_minus_changed": [
+    -0.06151488716048854,
+    -0.18454466148146562,
+    0
+   ],
+   "changed": 1,
+   "swap": 35,
+   "wp": 86
+  },
+  "joint_nearest_geo": {
+   "correct_minus_changed": [
+    -0.027975542482140014,
+    -0.2546096889292309,
+    0.17930152693862125
+   ],
+   "changed": 182,
+   "swap": 38,
+   "wp": 85
+  },
+  "joint_nearest_query_parent": {
+   "correct_minus_changed": [
+    -0.152595199119595,
+    -0.8314081969154015,
+    0.4481593137711615
+   ],
+   "changed": 218,
+   "swap": 40,
+   "wp": 83
+  },
+  "joint_nearest_curve": {
+   "correct_minus_changed": [
+    0.1851398426305688,
+    -0.4975998753536434,
+    0.8174645692961703
+   ],
+   "changed": 435,
+   "swap": 36,
+   "wp": 83
+  },
+  "joint_nearest_semantic": {
+   "correct_minus_changed": [
+    0.6899500737865758,
+    -0.09062518861260611,
+    1.4920456798077768
+   ],
+   "changed": 685,
+   "swap": 37,
+   "wp": 80
+  },
+  "joint_random_size": {
+   "correct_minus_changed": [
+    0.3398156586716724,
+    -0.19036992344071557,
+    0.9039454172056328
+   ],
+   "changed": 418,
+   "swap": 35,
+   "wp": 84
+  },
+  "joint_random_geo": {
+   "correct_minus_changed": [
+    0.6802433800315729,
+    0.11066226520605213,
+    1.3659848062794122
+   ],
+   "changed": 487,
+   "swap": 34,
+   "wp": 82
+  },
+  "joint_random_query_parent": {
+   "correct_minus_changed": [
+    0.021710616765977783,
+    -0.6444209853546908,
+    0.6412766847044192
+   ],
+   "changed": 262,
+   "swap": 37,
+   "wp": 86
+  },
+  "joint_random_curve": {
+   "correct_minus_changed": [
+    -0.38794874223560716,
+    -1.1460623647384907,
+    0.3212489200931338
+   ],
+   "changed": 581,
+   "swap": 37,
+   "wp": 85
+  },
+  "joint_random_semantic": {
+   "correct_minus_changed": [
+    4.317756140078598,
+    2.7376876043707523,
+    5.994917856582384
+   ],
+   "changed": 764,
+   "swap": 30,
+   "wp": 80
+  },
+  "joint_flip_size": {
+   "correct_minus_changed": [
+    0.4354242236272436,
+    -0.01736735154696865,
+    0.9669204077776488
+   ],
+   "changed": 397,
+   "swap": 35,
+   "wp": 84
+  },
+  "joint_flip_geo": {
+   "correct_minus_changed": [
+    0.8117823439122704,
+    0.24792778739710586,
+    1.475171314902794
+   ],
+   "changed": 469,
+   "swap": 34,
+   "wp": 83
+  },
+  "joint_flip_query_parent": {
+   "correct_minus_changed": [
+    -0.03680549971199452,
+    -0.3574731701811582,
+    0.3111053267063809
+   ],
+   "changed": 140,
+   "swap": 36,
+   "wp": 85
+  },
+  "joint_flip_curve": {
+   "correct_minus_changed": [
+    -0.4930659364503826,
+    -1.4395723485101157,
+    0.27950456543089874
+   ],
+   "changed": 538,
+   "swap": 37,
+   "wp": 82
+  },
+  "joint_flip_semantic": {
+   "correct_minus_changed": [
+    4.387867825837599,
+    2.648161239158352,
+    6.2102712904231065
+   ],
+   "changed": 708,
+   "swap": 39,
+   "wp": 56
+  },
+  "area_nearest_size": {
+   "correct_minus_changed": [
+    0.010984599782479188,
+    -0.005125307611056736,
+    0.03627729557809362
+   ],
+   "changed": 4,
+   "swap": 35,
+   "wp": 87
+  },
+  "area_nearest_geo": {
+   "correct_minus_changed": [
+    0.14906548292772812,
+    -0.12451579906524086,
+    0.45419267543213543
+   ],
+   "changed": 203,
+   "swap": 36,
+   "wp": 85
+  },
+  "area_nearest_query_parent": {
+   "correct_minus_changed": [
+    0.12895005976747148,
+    -0.25353853849758784,
+    0.5265878312120293
+   ],
+   "changed": 268,
+   "swap": 36,
+   "wp": 85
+  },
+  "area_random_size": {
+   "correct_minus_changed": [
+    -0.0729179551836389,
+    -0.5745664927008136,
+    0.39795610082119715
+   ],
+   "changed": 438,
+   "swap": 34,
+   "wp": 86
+  },
+  "area_random_geo": {
+   "correct_minus_changed": [
+    0.18302294162836458,
+    -0.7767606255236953,
+    1.0538190315826064
+   ],
+   "changed": 577,
+   "swap": 34,
+   "wp": 89
+  },
+  "area_random_query_parent": {
+   "correct_minus_changed": [
+    0.11268502941228327,
+    -0.21058990076590517,
+    0.47219922199281267
+   ],
+   "changed": 273,
+   "swap": 36,
+   "wp": 85
+  },
+  "area_flip_size": {
+   "correct_minus_changed": [
+    0.22053208547466954,
+    -0.17964243234937172,
+    0.6794122160885918
+   ],
+   "changed": 417,
+   "swap": 32,
+   "wp": 86
+  },
+  "area_flip_geo": {
+   "correct_minus_changed": [
+    0.49399201084235006,
+    -0.11528046006629727,
+    1.21102874793461
+   ],
+   "changed": 530,
+   "swap": 33,
+   "wp": 88
+  },
+  "area_flip_query_parent": {
+   "correct_minus_changed": [
+    0.1267127123005155,
+    -0.1257279599835431,
+    0.4458553572907912
+   ],
+   "changed": 158,
+   "swap": 37,
+   "wp": 85
+  },
+  "support_nearest_size": {
+   "correct_minus_changed": [
+    -0.008484989678161957,
+    -0.02193774894944259,
+    0.00011235926418550431
+   ],
+   "changed": 3,
+   "swap": 40,
+   "wp": 87
+  },
+  "support_random_size": {
+   "correct_minus_changed": [
+    -0.02577208817590284,
+    -0.9306590070803892,
+    0.7859581141716008
+   ],
+   "changed": 527,
+   "swap": 34,
+   "wp": 88
+  },
+  "support_flip_size": {
+   "correct_minus_changed": [
+    0.6138774345590648,
+    -0.08384282923247534,
+    1.3527648201103455
+   ],
+   "changed": 484,
+   "swap": 33,
+   "wp": 86
+  }
+ },
+ "B": {
+  "joint_nearest_size": {
+   "correct_minus_changed": [
+    0.0001898357194982283,
+    -0.00025249424843396163,
+    0.0008220014069286464
+   ],
+   "changed": 2,
+   "swap": 96,
+   "wp": 176
+  },
+  "joint_nearest_geo": {
+   "correct_minus_changed": [
+    -0.004610245099949973,
+    -0.425064910263761,
+    0.4407059074212751
+   ],
+   "changed": 331,
+   "swap": 90,
+   "wp": 174
+  },
+  "joint_nearest_query_parent": {
+   "correct_minus_changed": [
+    0.013720372255501906,
+    -0.30097549574232957,
+    0.33447413520886593
+   ],
+   "changed": 450,
+   "swap": 100,
+   "wp": 183
+  },
+  "joint_nearest_curve": {
+   "correct_minus_changed": [
+    -0.20843024360781845,
+    -0.5504829534954466,
+    0.09378023563221759
+   ],
+   "changed": 904,
+   "swap": 98,
+   "wp": 181
+  },
+  "joint_nearest_semantic": {
+   "correct_minus_changed": [
+    0.6476858212180179,
+    0.013488278161040684,
+    1.278925797861156
+   ],
+   "changed": 1411,
+   "swap": 99,
+   "wp": 168
+  },
+  "joint_random_size": {
+   "correct_minus_changed": [
+    0.21070331713986504,
+    -0.07585880316220288,
+    0.4862408670836763
+   ],
+   "changed": 760,
+   "swap": 91,
+   "wp": 174
+  },
+  "joint_random_geo": {
+   "correct_minus_changed": [
+    0.3412752356476494,
+    -0.053331869515047814,
+    0.7526297913511851
+   ],
+   "changed": 991,
+   "swap": 96,
+   "wp": 175
+  },
+  "joint_random_query_parent": {
+   "correct_minus_changed": [
+    0.14783920413575624,
+    -0.16391734564737023,
+    0.452785316911384
+   ],
+   "changed": 517,
+   "swap": 100,
+   "wp": 180
+  },
+  "joint_random_curve": {
+   "correct_minus_changed": [
+    -0.21251827825996172,
+    -0.738323376370457,
+    0.31457314484741306
+   ],
+   "changed": 1119,
+   "swap": 104,
+   "wp": 180
+  },
+  "joint_random_semantic": {
+   "correct_minus_changed": [
+    3.2398651488540606,
+    2.28271335133152,
+    4.177519628344178
+   ],
+   "changed": 1487,
+   "swap": 80,
+   "wp": 153
+  },
+  "joint_flip_size": {
+   "correct_minus_changed": [
+    0.2108061114660555,
+    -0.07073184271254772,
+    0.4864845786035504
+   ],
+   "changed": 779,
+   "swap": 95,
+   "wp": 172
+  },
+  "joint_flip_geo": {
+   "correct_minus_changed": [
+    0.41661077731102275,
+    0.023310744216406862,
+    0.7907328683565612
+   ],
+   "changed": 973,
+   "swap": 92,
+   "wp": 166
+  },
+  "joint_flip_query_parent": {
+   "correct_minus_changed": [
+    0.1084945553675073,
+    -0.12871817649808354,
+    0.3840917012586797
+   ],
+   "changed": 257,
+   "swap": 97,
+   "wp": 180
+  },
+  "joint_flip_curve": {
+   "correct_minus_changed": [
+    -0.3576435131700203,
+    -0.8760626023276343,
+    0.14752107300560632
+   ],
+   "changed": 1048,
+   "swap": 103,
+   "wp": 187
+  },
+  "joint_flip_semantic": {
+   "correct_minus_changed": [
+    3.385005687735111,
+    2.3904671191681675,
+    4.434217634486648
+   ],
+   "changed": 1425,
+   "swap": 95,
+   "wp": 124
+  },
+  "area_nearest_size": {
+   "correct_minus_changed": [
+    -0.004468871731382694,
+    -0.013386541324890228,
+    0
+   ],
+   "changed": 2,
+   "swap": 112,
+   "wp": 182
+  },
+  "area_nearest_geo": {
+   "correct_minus_changed": [
+    -0.04350324005333929,
+    -0.2625884627392217,
+    0.1697264213026436
+   ],
+   "changed": 394,
+   "swap": 105,
+   "wp": 180
+  },
+  "area_nearest_query_parent": {
+   "correct_minus_changed": [
+    0.17111943396314255,
+    -0.13793681185833517,
+    0.4994121513715386
+   ],
+   "changed": 567,
+   "swap": 106,
+   "wp": 179
+  },
+  "area_random_size": {
+   "correct_minus_changed": [
+    -0.043853069876677246,
+    -0.3540297587082035,
+    0.2832435706517719
+   ],
+   "changed": 838,
+   "swap": 104,
+   "wp": 177
+  },
+  "area_random_geo": {
+   "correct_minus_changed": [
+    0.17256168614153863,
+    -0.30163015588178255,
+    0.6725781497568164
+   ],
+   "changed": 1116,
+   "swap": 106,
+   "wp": 183
+  },
+  "area_random_query_parent": {
+   "correct_minus_changed": [
+    0.16277260789873144,
+    -0.11998780197692267,
+    0.46970016094267625
+   ],
+   "changed": 573,
+   "swap": 105,
+   "wp": 179
+  },
+  "area_flip_size": {
+   "correct_minus_changed": [
+    0.04049061993855521,
+    -0.33555333173361396,
+    0.39292727221539187
+   ],
+   "changed": 849,
+   "swap": 103,
+   "wp": 175
+  },
+  "area_flip_geo": {
+   "correct_minus_changed": [
+    0.36722857891317723,
+    -0.11158858837534431,
+    0.8520920803893548
+   ],
+   "changed": 1022,
+   "swap": 105,
+   "wp": 175
+  },
+  "area_flip_query_parent": {
+   "correct_minus_changed": [
+    0.2533620903998836,
+    -0.027221039618068557,
+    0.573323015801761
+   ],
+   "changed": 279,
+   "swap": 104,
+   "wp": 181
+  },
+  "support_nearest_size": {
+   "correct_minus_changed": [
+    0.040266443746951014,
+    -0.003122818270001242,
+    0.12392214951085431
+   ],
+   "changed": 3,
+   "swap": 105,
+   "wp": 180
+  },
+  "support_random_size": {
+   "correct_minus_changed": [
+    0.3511340760469175,
+    0.02036271437621151,
+    0.7156535634918499
+   ],
+   "changed": 918,
+   "swap": 108,
+   "wp": 180
+  },
+  "support_flip_size": {
+   "correct_minus_changed": [
+    0.28468038924320926,
+    -0.14471458755098326,
+    0.7298049718643655
+   ],
+   "changed": 952,
+   "swap": 105,
+   "wp": 180
+  }
+ },
+ "C": {
+  "joint_nearest_size": {
+   "correct_minus_changed": [
+    -0.0020844536641287425,
+    -0.006970105367520499,
+    0.0005908916512178996
+   ],
+   "changed": 4
+  },
+  "joint_nearest_geo": {
+   "correct_minus_changed": [
+    -0.16854526147066048,
+    -0.4739755758211424,
+    0.0839946564092174
+   ],
+   "changed": 451
+  },
+  "joint_nearest_query_parent": {
+   "correct_minus_changed": [
+    0.09361581145601044,
+    -0.09695691828491942,
+    0.29756596451365164
+   ],
+   "changed": 515
+  },
+  "joint_nearest_curve": {
+   "correct_minus_changed": [
+    -0.174729207986686,
+    -0.49298812601505343,
+    0.13465208941608678
+   ],
+   "changed": 935
+  },
+  "joint_nearest_semantic": {
+   "correct_minus_changed": [
+    0.8719939963188166,
+    0.43720478779134136,
+    1.3404018203364445
+   ],
+   "changed": 1427
+  },
+  "joint_random_size": {
+   "correct_minus_changed": [
+    0.15381682710787672,
+    -0.07174715183905471,
+    0.4021937803333124
+   ],
+   "changed": 768
+  },
+  "joint_random_geo": {
+   "correct_minus_changed": [
+    0.17856394470773895,
+    -0.15187908412756937,
+    0.5331002532679671
+   ],
+   "changed": 1015
+  },
+  "joint_random_query_parent": {
+   "correct_minus_changed": [
+    0.10315535681717708,
+    -0.07430795874522331,
+    0.2916829212573011
+   ],
+   "changed": 540
+  },
+  "joint_random_curve": {
+   "correct_minus_changed": [
+    -0.04529509286865304,
+    -0.3504450010124488,
+    0.2638025228658077
+   ],
+   "changed": 1164
+  },
+  "joint_random_semantic": {
+   "correct_minus_changed": [
+    1.6664946238187008,
+    1.1886658998365107,
+    2.217082517465743
+   ],
+   "changed": 1481
+  },
+  "area_nearest_size": {
+   "correct_minus_changed": [
+    -0.0040138310324105,
+    -0.012041493097231501,
+    0
+   ],
+   "changed": 1
+  },
+  "area_nearest_geo": {
+   "correct_minus_changed": [
+    -0.04019035207772675,
+    -0.37171107162668704,
+    0.2569526040730712
+   ],
+   "changed": 471
+  },
+  "area_nearest_query_parent": {
+   "correct_minus_changed": [
+    0.21169969469398905,
+    -0.017504267685341107,
+    0.42916466401844755
+   ],
+   "changed": 545
+  },
+  "area_random_size": {
+   "correct_minus_changed": [
+    0.03539561326140264,
+    -0.24104863436393326,
+    0.3041117113307546
+   ],
+   "changed": 823
+  },
+  "area_random_geo": {
+   "correct_minus_changed": [
+    0.3891436183743623,
+    0.06428019856471646,
+    0.7280816184767267
+   ],
+   "changed": 1109
+  },
+  "area_random_query_parent": {
+   "correct_minus_changed": [
+    0.1583886367724416,
+    -0.03590430021263296,
+    0.3501604346160448
+   ],
+   "changed": 577
+  },
+  "support_nearest_size": {
+   "correct_minus_changed": [
+    0,
+    0,
+    0
+   ],
+   "changed": 0
+  },
+  "support_random_size": {
+   "correct_minus_changed": [
+    0.4046224833131039,
+    0.03512246029065117,
+    0.8086707117165961
+   ],
+   "changed": 942
+  }
+ },
+ "H": {
+  "joint_nearest_size": {
+   "correct_minus_changed": [
+    0.20319762237034047,
+    -0.039970561545786876,
+    0.6495634286568083
+   ],
+   "changed": 13
+  },
+  "joint_nearest_geo": {
+   "correct_minus_changed": [
+    0.5076476855153176,
+    -0.3369135040008021,
+    1.4393013132313524
+   ],
+   "changed": 92
+  },
+  "joint_nearest_query_parent": {
+   "correct_minus_changed": [
+    0.5295753162677582,
+    -0.14371474634234824,
+    1.2946940057462024
+   ],
+   "changed": 109
+  },
+  "joint_nearest_curve": {
+   "correct_minus_changed": [
+    0.8425818445311324,
+    0.05084459063063781,
+    1.8377210929363046
+   ],
+   "changed": 155
+  },
+  "joint_nearest_semantic": {
+   "correct_minus_changed": [
+    3.191681982424073,
+    1.170128159939051,
+    5.697531081502639
+   ],
+   "changed": 286
+  },
+  "joint_random_size": {
+   "correct_minus_changed": [
+    0.11935934268338068,
+    -0.7506566358888818,
+    0.9988457294192932
+   ],
+   "changed": 153
+  },
+  "joint_random_geo": {
+   "correct_minus_changed": [
+    0.7046310458472227,
+    -0.10940348529660192,
+    1.6365679866721994
+   ],
+   "changed": 204
+  },
+  "joint_random_query_parent": {
+   "correct_minus_changed": [
+    0.5086406470742607,
+    -0.22017102409312977,
+    1.2943279719646832
+   ],
+   "changed": 118
+  },
+  "joint_random_curve": {
+   "correct_minus_changed": [
+    -0.32831774811575715,
+    -1.2361582823651065,
+    0.526732804859722
+   ],
+   "changed": 237
+  },
+  "joint_random_semantic": {
+   "correct_minus_changed": [
+    1.9434148935858648,
+    0.1687615425912694,
+    3.916032433116511
+   ],
+   "changed": 287
+  },
+  "area_nearest_size": {
+   "correct_minus_changed": [
+    0.007672677633210355,
+    0,
+    0.023018032899631065
+   ],
+   "changed": 2
+  },
+  "area_nearest_geo": {
+   "correct_minus_changed": [
+    0.0711622137989949,
+    -0.16342831491102724,
+    0.3250908630562351
+   ],
+   "changed": 71
+  },
+  "area_nearest_query_parent": {
+   "correct_minus_changed": [
+    0.46801097573077766,
+    0.015347900228597713,
+    0.9922581188745181
+   ],
+   "changed": 102
+  },
+  "area_random_size": {
+   "correct_minus_changed": [
+    -0.15395337246533936,
+    -0.7366166093433953,
+    0.3501372693494635
+   ],
+   "changed": 134
+  },
+  "area_random_geo": {
+   "correct_minus_changed": [
+    -0.06592772426288863,
+    -1.5882141573471766,
+    1.0996483808754602
+   ],
+   "changed": 233
+  },
+  "area_random_query_parent": {
+   "correct_minus_changed": [
+    -0.6783437758279021,
+    -1.8827521477824354,
+    0.1445330331405863
+   ],
+   "changed": 105
+  },
+  "support_nearest_size": {
+   "correct_minus_changed": [
+    0.13026729354570651,
+    -0.10890761215992162,
+    0.4251199072511326
+   ],
+   "changed": 28
+  },
+  "support_random_size": {
+   "correct_minus_changed": [
+    -0.17455761474405085,
+    -1.7178385304798045,
+    1.1791325899818617
+   ],
+   "changed": 207
+  }
+ }
+}
