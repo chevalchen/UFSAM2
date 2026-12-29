@@ -108,7 +108,11 @@ def policy(d,model,arm,kind,swap=None):
     assert np.isfinite(v).all()
     j=v.argmax(1)
     l,r=grid(kind)
-    pick=choose(d['val'][:,0,:,0],l[j],r[j])
+    scores=d['val'][:,0,:,0]
+    pick=np.where(take(scores,l[j])>=take(scores,r[j]),l[j],r[j])
+    assert pick.shape==(len(scores),)
+    all_picks=choose(scores,l,r)
+    np.testing.assert_array_equal(pick,take(all_picks,j))
     return pick,j
 
 def summarize(d,v):
@@ -142,17 +146,25 @@ def replay_models():
         result[arm]=(net.eval(),avg.numpy(),std.numpy())
     return result
 
-def run():
+def run(resume=False):
     torch.set_num_threads(1)
     train=read('D3')
     prior=replay_models()
     models={}
     # Small cached matrices fit in RAM. Leave the shared GPU free for segmentation.
+    saved=torch.load(ROOT/'weights.pt',map_location='cpu',weights_only=True) if resume else None
     for kind in ('mix','dd'):
         for arm in ['constant','response','support','area','semantic','curve','joint','protect']:
-            print('fit',kind,arm,flush=True)
-            models[kind,arm]=fit(train,arm,kind,'cpu')
-    torch.save({k:(a.state_dict(),torch.tensor(b),torch.tensor(c)) for k,(a,b,c) in models.items()},ROOT/'weights.pt')
+            if resume:
+                state,mu,sd=saved[kind,arm]
+                net=nn.Sequential(nn.Linear(43,64),nn.GELU(),nn.Linear(64,64),nn.GELU(),nn.Linear(64,len(grid(kind)[0])))
+                net.load_state_dict(state)
+                models[kind,arm]=(net.eval(),mu.numpy(),sd.numpy())
+            else:
+                print('fit',kind,arm,flush=True)
+                models[kind,arm]=fit(train,arm,kind,'cpu')
+    if not resume:
+        torch.save({k:(a.state_dict(),torch.tensor(b),torch.tensor(c)) for k,(a,b,c) in models.items()},ROOT/'weights.pt')
     results={}
     for split in TEST:
         print('evaluate',split,flush=True)
@@ -198,4 +210,4 @@ def run():
 if __name__=='__main__':
     torch.set_num_threads(1)
     if sys.argv[2]=='prepare':prepare()
-    else:run()
+    else:run(sys.argv[2]=='resume')
