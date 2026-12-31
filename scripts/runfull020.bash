@@ -18,7 +18,7 @@ for mode in smoke formal;do
     export PYTHONPATH=$A/gf:$A/sam2
     if [[ $stage == scan ]];then export PYTHONPATH=$E/deps/ucode/sam2:$A/gf;fi
     dir=$O
-    n=2
+    n=4
     if [[ $mode == smoke ]];then dir=$O/smoke;n=1;fi
     date;echo "$stage $mode"
     pids=()

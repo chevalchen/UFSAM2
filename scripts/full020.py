@@ -39,12 +39,17 @@ def levels(nets,p,area,ps,pq):
 
 def native(model,net,nets,q,s,m,size):
     sm,x=prepare(model,s,m,q)
-    p=net(x,sm,base(x))
+    # Match EXP-019 V2 decoder batch geometry. Only row zero drives evaluation.
+    l=base(x)
+    p=torch.cat([head(x,sm,l) for head in net])
     pos,_,dense,_,_=plan(p,torch.ones_like(p))
     raw=[]
-    z=torch.cat([decode(model.predictor,pos[:,:3],[1]*3,None,raw),decode(model.predictor,pos[:,:1],[1],dense,raw)],1)
-    pick=rank(z,p)[0].argmax().item()
-    hard=F.interpolate(torch.cat(raw,1)[:,pick:pick+1].float(),size,mode='nearest')[:,0]
+    a=decode(model.predictor,pos[:,[0,1,2]],[1]*3,None,raw)
+    b=decode(model.predictor,pos[:,:1],[1],dense,raw)
+    pick=torch.cat([rank(a,p)[0],rank(b,p)[0]],1)[0].argmax().item()
+    z=torch.cat([a[:1],b[:1]],1)
+    p=p[:1]
+    hard=F.interpolate(torch.cat(raw,1)[:1,pick:pick+1].float(),size,mode='nearest')[:,0]
     point=torch.zeros_like(z[:,0])
     j=pos[0,0]
     point[0,j//37*14+7,j%37*14+7]=True
@@ -86,7 +91,7 @@ def run(out,stage,smoke):
     torch.set_num_threads(1)
     if stage=='native':
         model=build()
-        net=restore(None,'D3','F6_0')
+        net=[restore(H.parent/'t1','D3',k) for k in ('F6_0','F1_0')]
         nets=heads()
     else:
         from scan020 import build_sam2,SAM2ImagePredictor,U
@@ -109,7 +114,8 @@ def run(out,stage,smoke):
                 g=prior['F6_0-G7']
                 if stage=='native':
                     h,pick,p,pos,pairs=native(model,net,nets,q,s,m,y.shape[-2:])
-                    assert counts({'G7':h},y.cuda())['G7']==g and pick==sel[2],(key,i,'drift')
+                    observed=counts({'G7':h},y.cuda())['G7']
+                    assert observed==g and pick==sel[2],(key,i,'drift',observed,g,pick,sel[2])
                     maps.append(p);positions.append(pos);controls.append(pairs)
                 else:
                     masks,picks=controlled(pr,q,torch.tensor(maps[n][None],device='cuda'),positions[n].tolist(),controls[n].tolist(),y.shape[-2:])
