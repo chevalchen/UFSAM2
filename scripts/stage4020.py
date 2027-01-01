@@ -125,7 +125,8 @@ def run(out,stage,smoke):
                         for k,v in masks.items():
                             assert scores[k]==[a.tolist() for a in ref.Evaluator.classify_prediction(v,{'query_mask':y.cuda()},device='cuda')]
                     scores['Fallback']=d['G7'] if gate else scores['Support']
-                    print(json.dumps([i,c,dict(G7=d['G7'],**scores),[sel[0],*picks,sel[0] if gate else picks[2]]),file=f)
+                    selected=[sel[0],*picks,sel[0] if gate else picks[2]]
+                    print(json.dumps([i,c,dict(G7=d['G7'],**scores),selected]),file=f)
                     if n==0:diag=[]
                     diag.append([int(donor[n]),int(gate),*sum(req,[])])
                 if n%100==0:print(key,n+1,round(time.monotonic()-start,1),flush=True)

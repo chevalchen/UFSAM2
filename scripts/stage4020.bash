@@ -24,6 +24,7 @@ for mode in smoke formal;do
     dir=$O
     n=5
     if [[ $stage == scan ]];then n=7;fi
+    if (( $(nvidia-smi -i 1 --query-gpu=memory.free --format=csv,noheader,nounits) < 20000 ));then n=3;fi
     if [[ $mode == smoke ]];then dir=$O/smoke;n=1;fi
     date;echo "$stage $mode"
     pids=()
