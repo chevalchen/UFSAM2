@@ -65,9 +65,10 @@ def native(model,net,nets,q,s,m,size):
         logit=pr._predict(xy,torch.ones((1,1),device='cuda',dtype=torch.int),multimask_output=True,return_logits=True)[0]
         ps=parent(logit>0,src.bool()).float().mean().item()
         pr.reset_predictor()
-    return hard,pick,p[0].cpu().numpy(),pos[0,:3].tolist(),levels(nets,p,area,ps,pq)
+    control=(area,ps,pq) if nets is None else levels(nets,p,area,ps,pq)
+    return hard,pick,p[0].cpu().numpy(),pos[0,:3].tolist(),control
 
-def controlled(pr,q,p,pos,pairs,size):
+def controlled(pr,q,p,pos,pairs,size,tags=None):
     pr.set_image((q[0].permute(1,2,0)*255).round().byte().numpy())
     xy=((coordinates(torch.tensor([pos],device='cuda'))*14+7).float()*(1024/518)).round()
     rel=p/p.amax(1,keepdim=True).clamp_min(1e-6)
@@ -84,7 +85,7 @@ def controlled(pr,q,p,pos,pairs,size):
         scores[h]=rank(F.interpolate(a,518,mode='nearest').bool(),p)[0].item()
         masks[h]=F.interpolate(a,size,mode='nearest')[:,0]
     picks=[l if scores[l]>=scores[r] else r for l,r in pairs]
-    return {k:masks[h] for k,h in zip(TAGS[1:],picks)},picks
+    return {k:masks[h] for k,h in zip(TAGS[1:] if tags is None else tags,picks)},picks
 
 @torch.inference_mode()
 def run(out,stage,smoke):
@@ -134,7 +135,7 @@ def run(out,stage,smoke):
             path.with_suffix('.meta').write_text(json.dumps(dict(n=n+1,sha=ref.sha(path))))
             path.rename(path.with_suffix('.jsonl'))
 
-def summarize(out):
+def summarize(out,TAGS=TAGS,contrasts=None):
     folds = {}
     for job,size in SIZE.items():
         keys = [k for k in JOBS if k.startswith('pin')] if job==PIN else [job]
@@ -175,8 +176,11 @@ def summarize(out):
             pairs[left+' vs '+right] = dict(delta=miou[left]-miou[right],
                 folds=(v[:,i]-v[:,j]).tolist(),interval=np.percentile(boot[:,i]-boot[:,j],[2.5,97.5]).tolist())
         for k in TAGS[1:]: compare(k,'G7')
-        compare('V2_Area','V2_Support')
-        compare('V2_Area','T1_Area')
+        if contrasts is None:
+            compare('V2_Area','V2_Support')
+            compare('V2_Area','T1_Area')
+        else:
+            for left,right in contrasts: compare(left,right)
         result[ds] = dict(n=sum(SIZE[j] for j in jobs),miou=miou,folds=dict(zip(TAGS,v.T.tolist())),
             fb=dict(zip(TAGS,np.mean([folds[j][1] for j in jobs],axis=0))),paired=pairs)
         print(ds,miou)

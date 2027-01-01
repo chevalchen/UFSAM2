@@ -14,10 +14,12 @@ def features(d,arm,swap=False):
     z=np.column_stack([m,describe(p/p.max(1,keepdims=True).clip(1e-6))])
     geo=np.stack([d['area'],d['ps'],d['pq'],d['area']/d['ps'].clip(1e-6)],1)
     geo=np.log(geo.clip(1e-6))
+    if arm=='support':
+        geo[:,1:]=0
     sem=np.column_stack([describe(d['sem']),describe(p*d['sem']),d['gr']])
     inv=d['support'][:,0]
     if swap: inv=inv[mismatches(d)]
-    groups=[z,geo if arm in ('area','joint') else geo*0,
+    groups=[z,geo if arm in ('area','joint','support') else geo*0,
             sem if arm in ('semantic','joint') else sem*0,
             inv if arm in ('curve','joint') else inv*0]
     return np.column_stack(groups).astype('float32')
