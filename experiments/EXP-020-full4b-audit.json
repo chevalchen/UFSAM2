@@ -1,0 +1,70 @@
+{
+  "pascal_part": {
+    "gated": 1628,
+    "changed_pair": 1588,
+    "changed_pick": 1545,
+    "saturated": 40,
+    "gated_effect": -0.6430132420931687,
+    "ungated_effect": -2.565282237829041,
+    "classes_up": 45,
+    "classes_down": 11
+  },
+  "paco_part": {
+    "gated": 1175,
+    "changed_pair": 1135,
+    "changed_pick": 1092,
+    "saturated": 40,
+    "gated_effect": -0.3096181443037456,
+    "ungated_effect": -2.314469700485899,
+    "classes_up": 211,
+    "classes_down": 85
+  },
+  "partimagenet": {
+    "gated": 1834,
+    "changed_pair": 1780,
+    "changed_pick": 1701,
+    "saturated": 54,
+    "gated_effect": -0.35197860580532936,
+    "ungated_effect": -3.2771616156233767,
+    "classes_up": 37,
+    "classes_down": 3
+  },
+  "fss": {
+    "gated": 531,
+    "changed_pair": 471,
+    "changed_pick": 368,
+    "saturated": 60,
+    "gated_effect": -0.12359839038798909,
+    "ungated_effect": 1.3098132564746967,
+    "classes_up": 217,
+    "classes_down": 23,
+    "triggered": {
+      "Fixed": {
+        "fn_pp": 1.0274442363310892,
+        "fp_pp": -0.2147598999899242
+      },
+      "Support": {
+        "fn_pp": -0.20240097623776707,
+        "fp_pp": 0.1197508052425924
+      },
+      "Wider": {
+        "fn_pp": -0.5358483746678236,
+        "fp_pp": 0.2667854313689011
+      }
+    },
+    "other": {
+      "Fixed": {
+        "fn_pp": 1.2032955949240955,
+        "fp_pp": -0.17910535938883024
+      },
+      "Support": {
+        "fn_pp": 0.27780015741492464,
+        "fp_pp": -0.03592340537747305
+      },
+      "Wider": {
+        "fn_pp": 0.27780015741492464,
+        "fp_pp": -0.03592340537747305
+      }
+    }
+  }
+}
